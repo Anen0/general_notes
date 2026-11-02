@@ -220,6 +220,17 @@ this exposes the port to the outside
 
     When the host directory of a bind-mounted volume doesn't exist, Docker automatically creates this directory on the host for you. In the example above, Docker creates the `/doesnt/exist` folder before starting your container.
 
+    > _**Alt**:_ Using bind mounts instead of docker cp
+    >
+    > `docker cp` isn’t quite the only way to make content on your host accessible in a container. Volume bind mounts can also be used to populate container directories upon initial creation, when you call `docker run`:
+    >
+    >       $ docker run -v /my-app/data:/var/app/data demo-app:latest
+    >
+    > This example mounts the `/my-app/data` directory on your host to `/var/app/data` in the container. When the process running in the container inspects the files in `/var/app/data`, it’ll see the content that exists on your host.
+    >
+    > This technique removes the need to separately run `docker cp` after the container starts. However, as the files aren’t actually copied—they’re merely mounted into the container—any changes made by the container’s process will affect the originals stored on your host.
+
+
 -   __Upgrading/changing versions of images__  
     Im using Postgres for this example. Lets say i have 2 versions of Postgres
 
