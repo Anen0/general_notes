@@ -70,3 +70,27 @@ If you only need to run a session as a different user without modifying your def
 2. launch a specific distro:
 
         wsl -d <Distro-name> -u <username>
+
+
+`BASH - running Bash script created on Windows`
+
+when the bash script is created/edited in Windows, is formated with Windows-style line endings (CRLF). Linux expects Unix-style line endings (LF). This can interfere with Bash line continuation using `\.`  
+To resolve this, inside the WSL2 terminal execute:
+
+        sudo apt install dos2unix -y
+
+then convert the script:
+
+        dos2unix my_custom_script.sh
+
+make it executable:
+
+        chmod +x my_custom_script.sh
+
+run it with
+
+        ./my_custom_script.sh
+
+or
+
+        bash my_custom_script.sh

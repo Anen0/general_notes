@@ -1231,7 +1231,7 @@ Or try "System Monitor"
 
 -------------------------------------------------------------------------------------------------------------------------
 
-## `Ubuntu-Server : connect to Wifi` : 
+# `Ubuntu-Server : connect to Wifi` : 
 
 Check the available network devices (LAN, Wifi dongle)
 
