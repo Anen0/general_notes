@@ -49,6 +49,12 @@ _to end_:
 
 # `VIRTUAL ENV IN LINUX`
 <!-- ================================================= -->
+    
+    sudo apt install python3-virtualenv
+    virtualenv <venv_name>
+    source venv/bin/activate
+
+    or
 
     sudo apt-get install python3-pip  --->  Install pip first
     sudo pip3 install virtualenv      --->  Then install virtualenv using pip3
