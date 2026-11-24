@@ -327,6 +327,8 @@ Then add the user below admin user like below syntax.
 ## `copy`
 	sudo cp /old /new
 
+Note: `/.` - (Trailing dot). Crucial for copying only the contents inside the source folder (including hidden files starting with a .) rather than nesting the source folder itself
+
 
 
 
