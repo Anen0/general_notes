@@ -216,7 +216,7 @@ https://askubuntu.com/questions/410244/is-there-a-command-to-list-all-users-also
 
 	OR
 
-	sudo useradd new_username
+	sudo useradd -m -s /bin/bash new_username
 
 #### To remove/delete a user, first you can use:
 	sudo userdel username
