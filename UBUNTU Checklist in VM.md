@@ -575,8 +575,13 @@ src: https://askubuntu.com/questions/1051621/why-does-visual-studio-code-work-sl
 ## `REQUIREMENT.TXT - packages having issues in Ubuntu with pip3 install`
 
 	flask-mysqldb 
-		work sround:
+		work around:
 			sudo apt-get install libmysqlclient-dev
+
+		or:
+			sudo apt update
+			sudo apt install python3-dev default-libmysqlclient-dev build-essential pkg-config
+
 
 		on windows:
 			install it by binary:
