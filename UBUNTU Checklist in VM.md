@@ -436,6 +436,8 @@ or
 					| 0 : group
 					| 0 : other 	
 
+-------------------------------------------------------------------------------------------------------------------------
+
 
 ## `SSH server`
 
@@ -538,6 +540,23 @@ this could be caused by a few things such as:
 	You may also need to adjust ownership if it's incorrect:
 
 		sudo chown your_username:your_username ~/.ssh -R
+
+
+## `keep SSH-agent alive in terminal`
+
+_src_ : https://devblogs.microsoft.com/commandline/sharing-ssh-keys-between-windows-and-wsl-2/
+
+this assumes you created a SSH key beforehand
+
+To get the agent running when WSL starts, first install `keychain`.
+
+	sudo apt install keychain
+
+Then add the following line to your `~/.bashrc` file…
+
+	eval ``keychain --eval --agents ssh <name-of-ssh-key>
+
+Each time you reboot, you’ll have to enter your passphrase. But you only have to do it one time until you reboot or terminate WSL.
 
 
 
