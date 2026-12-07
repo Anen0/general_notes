@@ -94,3 +94,42 @@ run it with
 or
 
         bash my_custom_script.sh
+
+## `Upgrade Ubuntu`
+
+Inside current Ubuntu, execute:
+
+        cat /etc/wsl.conf
+
+Check whether systemd is enabled. Ex:
+
+        [boot]
+        systemd=true
+
+Before upgrading the OS version, update all existing packages.
+Inside Ubuntu:
+
+        sudo apt update
+        sudo apt full-upgrade -y
+
+
+Then remove unnecessary packages:
+
+        sudo apt autoremove --purge -y
+        sudo apt clean
+
+Restart WSL from PowerShell:
+
+        wsl --shutdown
+
+check the release upgrade configuration:
+
+        cat /etc/update-manager/release-upgrades
+
+make sure it contains:
+
+        Prompt=lts
+
+if it doesn't, change it to `LTS`, then upgrade Ubuntu
+
+        sudo do-release-upgrade
