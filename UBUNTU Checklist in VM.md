@@ -216,7 +216,7 @@ https://askubuntu.com/questions/410244/is-there-a-command-to-list-all-users-also
 
 	OR
 
-	sudo useradd new_username
+	sudo useradd -m -s /bin/bash new_username
 
 #### To remove/delete a user, first you can use:
 	sudo userdel username
@@ -575,12 +575,14 @@ src: https://askubuntu.com/questions/1051621/why-does-visual-studio-code-work-sl
 ## `REQUIREMENT.TXT - packages having issues in Ubuntu with pip3 install`
 
 	flask-mysqldb 
-		work around:
+		work around (Linux):
 			sudo apt-get install libmysqlclient-dev
 
-		or:
-			sudo apt update
-			sudo apt install python3-dev default-libmysqlclient-dev build-essential pkg-config
+			or
+
+			sudo apt-get update
+			sudo apt-get install python3-dev default-libmysqlclient-dev build-essential pkg-config
+			pip install flask-mysqldb
 
 
 		on windows:
