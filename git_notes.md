@@ -368,6 +368,13 @@ _Check existing SSH keys :_
 
 	ls -al ~/.ssh
 
+> Note: If you're unsure if your local key is being used, you can also inspect the `SSH_AUTH_SOCK` variable on your server:
+
+	 echo "$SSH_AUTH_SOCK"
+	 
+	# Print out the SSH_AUTH_SOCK variable
+	> /tmp/ssh-4hNGMk8AZX/agent.79453
+
 _Generate keygen :_
 
 	ssh-keygen -t ed25519 -C "your_email@example.com"
