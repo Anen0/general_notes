@@ -133,3 +133,48 @@ make sure it contains:
 if it doesn't, change it to `LTS`, then upgrade Ubuntu
 
         sudo do-release-upgrade
+
+## `Keep SSH-agent active inside WSL2`
+
+1) check the SSH keys you have:
+
+        ls -la ~/.ssh/
+
+        # you should see something like this:
+        # id_ed25519
+        # id_ed25519.pub
+        # known_hosts
+
+2) Open your Bash configuration:
+
+        nano ~/.bashrc
+
+Add this at the very bottom:
+
+        # SSH Agent - Keychain
+        eval "$(keychain --eval --quiet --agents ssh id_ed25519)"
+
+Save the file.
+Reload your Bash configuration:
+
+        source ~/.bashrc
+
+3) Verify that the SSH agent is working
+
+        ssh-add -l
+
+If everything is configured correctly, you should see something similar to:
+
+        256 SHA256:xxxxxxxxxxxxxxxxxxx your-key (ED25519)
+
+This means your SSH key is loaded into the agent.
+
+If you get:  `The agent has no identities.`
+
+Your agent is running, but your SSH key hasn't been loaded.
+
+You can manually load it:
+        
+        ssh-add ~/.ssh/id_ed25519
+
+enter your passphrase again and check the agent
